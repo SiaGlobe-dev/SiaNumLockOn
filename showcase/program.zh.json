@@ -1,0 +1,12 @@
+{
+  "schema": "sia.showcase/1", "id": "SiaNumLockOn", "lang": "zh",
+  "title": "SiaNumLockOn — Num Lock 始终开启",
+  "summary": "Num Lock 守护程序会重新开启该键，支持通过注册表屏蔽，并驻留托盘。",
+  "description": [
+    {"title": "按键守护", "text": "程序会注意到 Num Lock 被关闭，并按 1、5 或 30 秒的间隔重新开启。"},
+    {"title": "屏蔽与恢复", "text": "可以通过键盘扫描设置屏蔽 Num Lock 键、取消屏蔽或恢复最初状态。Windows 只在写入注册表时请求管理员权限。"},
+    {"title": "启动与标准外壳", "text": "支持自动启动、静默托盘启动、开启后退出和本地 API。主题与更新通过 SiaGlobe.UI.Kit 与 SiaSetup 工作。"}
+  ],
+  "features": ["Num Lock 守护", "按键屏蔽", "自动启动", "静默托盘启动", "本地 API"],
+  "themes": ["luma-1"]
+}

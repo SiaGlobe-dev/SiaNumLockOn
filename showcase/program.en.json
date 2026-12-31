@@ -1,0 +1,12 @@
+{
+  "schema": "sia.showcase/1", "id": "SiaNumLockOn", "lang": "en",
+  "title": "SiaNumLockOn — Num Lock always on",
+  "summary": "A Num Lock watchdog turns the key back on, supports registry blocking and lives in the tray.",
+  "description": [
+    {"title": "Key watchdog", "text": "The app notices when Num Lock is turned off and restores it every 1, 5 or 30 seconds."},
+    {"title": "Blocking and restoring", "text": "You can block the Num Lock key through the keyboard scan setting, remove the block or restore the original state. Windows requests administrator rights only for the registry action."},
+    {"title": "Startup and the standard shell", "text": "Autostart, a quiet tray start, exit after enabling and a local API are available. Themes and updates work through SiaGlobe.UI.Kit and SiaSetup."}
+  ],
+  "features": ["Num Lock watchdog", "Key blocking", "Autostart", "Quiet tray start", "Local API"],
+  "themes": ["luma-1"]
+}
