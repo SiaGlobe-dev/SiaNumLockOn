@@ -79,7 +79,10 @@ public sealed class NumLockProgramHost : ISiaProgramHost
     public string? ExecuteCommand(string command)
     {
         if (command != SiaBuiltInCommands.UpdatesCheck) return null;
-        return SetupLauncher.TryOpen() ? this["settings.update_started"] : this["settings.update_missing"];
+        var launch = SetupLauncher.TryOpen();
+        if (launch.Started) return this["settings.update_started"];
+        SiaGlobe.UI.Kit.Windows.SiaUpdateNoticeWindow.ShowForActive(launch);
+        return SiaGlobe.UI.Kit.Windows.SiaUpdateNoticeWindow.MessageForActive(launch);
     }
     public void WriteLog(string message) => HostLog.Write(message);
 }
@@ -99,18 +102,6 @@ internal static class HostLog
 
 internal static class SetupLauncher
 {
-    public static bool TryOpen()
-    {
-        try
-        {
-            string appDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
-            string installDir = Directory.GetParent(appDir)?.FullName ?? appDir;
-            string setup = Path.Combine(installDir, "SiaSetup-Utils-User.exe");
-            if (!File.Exists(setup)) { HostLog.Write("обновление: SiaSetup-Utils-User.exe не найден в папке комплекта"); return false; }
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(setup) { WorkingDirectory = installDir, UseShellExecute = true });
-            HostLog.Write("обновление: открыт SiaSetup из папки комплекта");
-            return true;
-        }
-        catch (Exception ex) { HostLog.Write("обновление: " + ex.Message); return false; }
-    }
+    public static SiaGlobe.UI.Kit.Updates.SiaSetupLaunchResult TryOpen()
+        => SiaGlobe.UI.Kit.Updates.SiaSetupLauncher.TryLaunch(AppContext.BaseDirectory, "SiaSetup-User-Utilities.exe", HostLog.Write);
 }
