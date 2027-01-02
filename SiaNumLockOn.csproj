@@ -9,9 +9,9 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <Version>0.1.31</Version>
-    <FileVersion>0.1.31</FileVersion>
-    <AssemblyVersion>0.1.31</AssemblyVersion>
+    <Version>0.1.33</Version>
+    <FileVersion>0.1.33</FileVersion>
+    <AssemblyVersion>0.1.33</AssemblyVersion>
     <Product>SiaNumLockOn</Product>
     <FileDescription>SiaNumLockOn — Num Lock всегда включён</FileDescription>
     <LangVersion>latest</LangVersion>

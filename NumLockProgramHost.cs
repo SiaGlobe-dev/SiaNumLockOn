@@ -103,5 +103,5 @@ internal static class HostLog
 internal static class SetupLauncher
 {
     public static SiaGlobe.UI.Kit.Updates.SiaSetupLaunchResult TryOpen()
-        => SiaGlobe.UI.Kit.Updates.SiaSetupLauncher.TryLaunch(AppContext.BaseDirectory, "SiaSetup-User-Utilities.exe", HostLog.Write);
+        => SiaGlobe.UI.Kit.Updates.SiaSetupLauncher.TryLaunch(AppContext.BaseDirectory, "SiaSetup.exe", HostLog.Write);
 }
